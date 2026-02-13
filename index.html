@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pour Lilya ❤️</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/dV7BmDzq/Whats-App-Image-2026-02-13-at-02-55-32.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@200;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CONFIG GLOBALE --- */
+        :root {
+            --primary-accent: #e08e8e;
+            --secondary-accent: #f4c4c4;
+            --gold-accent: #d4af37;
+            --bg-cream: #fdfbf8;
+            --text-dark: #5a4a4a;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #fcecec, transparent 50%),
+                        radial-gradient(circle at bottom right, #ffe3e3, transparent 50%),
+                        radial-gradient(circle at center, #fffcf8, #fadada);
+            background-size: 200% 200%;
+            animation: softGradient 20s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9998; opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        @keyframes softGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* --- STICKERS --- */
+        .bg-sticker {
+            position: absolute; width: 130px; z-index: 1; opacity: 0;
+            pointer-events: none; filter: saturate(0.8) contrast(0.9) drop-shadow(0 8px 15px rgba(0,0,0,0.05));
+            mix-blend-mode: multiply;
+        }
+        .sticker-1 { top: 8%; left: 8%; --rot: -10deg; }
+        .sticker-2 { top: 15%; right: 8%; --rot: 12deg; width: 110px; }
+        .sticker-3 { bottom: 10%; left: 10%; --rot: 8deg; width: 100px; }
+        .sticker-4 { bottom: 15%; right: 8%; --rot: -8deg; width: 120px; }
+
+        @keyframes stickerPopSoft { to { opacity: 0.6; transform: scale(1) rotate(var(--rot)); } }
+        @keyframes floatStickerSoft { 0%, 100% { transform: translateY(0) rotate(var(--rot)); } 50% { transform: translateY(-20px) rotate(var(--rot)); } }
+        @media (max-width: 768px) { .bg-sticker { width: 80px; opacity: 0.4 !important; } }
+
+        /* --- OVERLAYS --- */
+        .overlay-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 1s ease; pointer-events: none; opacity: 0; z-index: 8000;
+        }
+
+        /* 1. ENVELOPPE */
+        #start-overlay { background: rgba(25, 20, 20, 0.98); z-index: 9999; pointer-events: all; opacity: 1; }
+        .envelope-wrapper { cursor: pointer; position: relative; animation: arrivePremium 1.8s ease-out forwards; }
+        .envelope { width: 300px; height: 200px; background: var(--bg-cream); position: relative; border-radius: 8px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); display: flex; justify-content: center; align-items: center; z-index: 10; }
+        .envelope-flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 150px solid transparent; border-right: 150px solid transparent; border-top: 110px solid #f0eae2; z-index: 12; transform-origin: top; }
+        .envelope-pocket { position: absolute; bottom: 0; left: 0; width: 0; height: 0; border-left: 150px solid transparent; border-right: 150px solid transparent; border-bottom: 100px solid #e8dfd5; z-index: 11; border-radius: 0 0 8px 8px; }
+        .envelope-text { position: absolute; bottom: 30px; width: 100%; text-align: center; font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--primary-accent); z-index: 20; pointer-events: none; }
+        .seal { position: absolute; top: 45px; width: 45px; height: 45px; background: var(--primary-accent); border-radius: 50%; z-index: 25; display: flex; justify-content: center; align-items: center; color: white; animation: pulse 2s infinite; border: 2px solid white; }
+        @keyframes arrivePremium { 0% { opacity: 0; transform: translateY(100px); } 100% { opacity: 1; transform: translateY(0); } }
+        .click-hint { color: rgba(255,255,255,0.7); margin-top: 40px; font-size: 0.9rem; opacity: 0; animation: fadeIn 2s forwards 1s; }
+
+        /* 2. ALBUM PHOTO */
+        #memory-overlay { background: rgba(253, 251, 248, 0.94); backdrop-filter: blur(5px); }
+        .center-content { z-index: 9000; text-align: center; max-width: 80%; background: rgba(255,255,255,0.9); padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .memory-title { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--primary-accent); margin-bottom: 10px; opacity: 0; }
+        .memory-text { font-size: 1.1rem; color: #666; opacity: 0; margin-bottom: 20px; }
+        .polaroid { position: absolute; width: 45vw; max-width: 300px; padding: 10px 10px 35px 10px; background: white; box-shadow: 0 15px 30px rgba(0,0,0,0.2); opacity: 0; transform: scale(0.5); transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 8500; }
+        .polaroid img { width: 100%; height: auto; display: block; filter: sepia(10%); border-radius: 2px; }
+        .p1 { top: 2%; left: 2%; --rot: -12deg; } .p2 { top: 2%; right: 2%; --rot: 8deg; }
+        .p3 { bottom: 2%; left: 2%; --rot: 6deg; } .p4 { bottom: 2%; right: 2%; --rot: -10deg; }
+        .polaroid.visible { opacity: 1; transform: scale(1) rotate(var(--rot)); }
+        .polaroid:hover { z-index: 9999; transform: scale(1.2) rotate(0deg) !important; transition: transform 0.3s ease; }
+
+        /* 3. FRISE CHRONOLOGIQUE */
+        #counter-overlay { background: rgba(255, 255, 255, 0.95); z-index: 8000; }
+        .counter-box { text-align: center; width: 90%; max-width: 500px; }
+        
+        .stats-container { margin-bottom: 40px; }
+        .stat-line { 
+            font-size: 1.1rem; color: #666; margin: 8px 0; 
+            opacity: 0; transform: translateY(10px); transition: all 0.5s ease;
+        }
+        .stat-line.highlight { 
+            font-size: 1.3rem; font-weight: 700; color: var(--primary-accent); margin-top: 15px; 
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .stat-line.visible { opacity: 1; transform: translateY(0); }
+
+        .timeline-wrapper {
+            position: relative; width: 100%; height: 60px;
+            display: flex; flex-direction: column; align-items: center;
+            opacity: 0; transition: opacity 1s 1s;
+        }
+        .progress-bar {
+            width: 100%; height: 10px; background: #eee; border-radius: 10px;
+            overflow: hidden; margin: 10px 0; position: relative;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .progress-fill {
+            height: 100%; width: 0%; 
+            background: linear-gradient(90deg, var(--secondary-accent), var(--primary-accent));
+            border-radius: 10px; transition: width 3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .date-label { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); position: absolute; }
+        .date-label:first-child { left: 0; top: -25px; }
+        .date-label:last-child { right: 0; top: -25px; }
+
+        .btn-action { padding: 12px 30px; background: var(--primary-accent); color: white; border: none; border-radius: 30px; font-family: 'Poppins', sans-serif; cursor: pointer; opacity: 0; transition: all 0.3s ease; margin-top: 20px; }
+        .btn-action:hover { transform: scale(1.05); background: #c06e6e; }
+
+        /* 4. CARTE */
+        .container { position: relative; background: var(--glass-bg); padding: 3rem 2rem; border-radius: 40px; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1); border: 1px solid var(--glass-border); text-align: center; width: 85%; max-width: 420px; display: flex; flex-direction: column; align-items: center; z-index: 10; opacity: 0; transform: translateY(40px); transition: filter 0.8s ease; }
+        @keyframes containerEntrance { to { opacity: 1; transform: translateY(0); } }
+        .gif-container { height: 200px; margin-bottom: 20px; display: flex; align-items: flex-end; }
+        .valentine-img { max-height: 100%; max-width: 100%; border-radius: 10px; }
+        h1 { color: var(--primary-accent); font-family: 'Great Vibes', cursive; font-size: 3rem; margin: 0; min-height: 3.5rem; }
+        .typing::after { content: '|'; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        p { font-size: 1rem; color: #666; margin: 10px 0 40px 0; opacity: 0; transition: opacity 1s; }
+        .buttons { display: flex; justify-content: center; gap: 20px; width: 100%; }
+        button { padding: 12px 30px; font-size: 1rem; border: none; border-radius: 50px; cursor: pointer; transition: all 0.5s ease; }
+        
+        #btn-oui { background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent)); color: white; box-shadow: 0 5px 15px rgba(224, 142, 142, 0.4); pointer-events: none; opacity: 0.6; filter: grayscale(0.8); }
+        #btn-oui.unlocked { pointer-events: auto; opacity: 1; filter: grayscale(0); animation: pulse 2s infinite; cursor: pointer; }
+        #btn-non { background: transparent; border: 2px solid var(--primary-accent); color: var(--primary-accent); }
+
+        .floating-reason { position: absolute; font-size: 2rem; cursor: pointer; z-index: 9500; animation: floatReason 3s ease-in-out infinite; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1)); transition: transform 0.2s; }
+        .floating-reason:active { transform: scale(0.8); }
+        @keyframes floatReason { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        #toast { position: fixed; top: 15%; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.95); padding: 15px 30px; border-radius: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); color: var(--primary-accent); font-weight: 600; font-size: 0.9rem; z-index: 10000; opacity: 0; transition: opacity 0.3s; pointer-events: none; width: 80%; text-align: center; }
+
+        /* 5. TICKET CLIQUABLE */
+        #golden-ticket { 
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); width: 320px; height: 160px; 
+            background: linear-gradient(135deg, #d4af37, #f3e5ab, #d4af37); border-radius: 15px; 
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.8); z-index: 10000; 
+            display: flex; justify-content: center; align-items: center; text-align: center; 
+            font-family: 'Poppins', sans-serif; border: 2px solid white; outline: 4px solid #d4af37; 
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+            cursor: pointer;
+        }
+        #golden-ticket.claimed {
+            background: linear-gradient(135deg, #2ecc71, #a8e6cf); /* Vert succès */
+            outline-color: #2ecc71;
+            box-shadow: 0 0 50px rgba(46, 204, 113, 0.8);
+        }
+
+        .ticket-content { padding: 10px; color: #5a4a4a; width: 100%; pointer-events: none; }
+        .ticket-header { font-size: 0.7rem; letter-spacing: 3px; margin-bottom: 5px; opacity: 0.7; font-weight: bold; }
+        .ticket-body { font-size: 1.8rem; margin: 10px 0; font-family: 'Great Vibes', cursive; line-height: 1; color: #333; }
+        .ticket-footer { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px; }
+        .ticket-shine { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.6) 50%, transparent 70%); background-size: 200% 100%; animation: shine 3s infinite linear; pointer-events: none; }
+        
+        /* 6. SURPRISE FINALE */
+        #final-overlay { background: rgba(255, 255, 255, 0.96); z-index: 11000; }
+        .heart-btn-container { text-align: center; }
+        .heart-btn-text { font-size: 1.5rem; margin-bottom: 30px; font-family: 'Great Vibes', cursive; color: var(--text-dark); }
+        .heart-btn {
+            display: inline-block; text-decoration: none;
+            font-size: 5rem; line-height: 1;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: pulseHeart 1.2s infinite;
+            filter: drop-shadow(0 10px 20px rgba(224, 67, 67, 0.3));
+        }
+        .heart-btn:hover { transform: scale(1.3); }
+        @keyframes pulseHeart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+        @keyframes shine { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes fadeIn { to { opacity: 1; } }
+        .heart { position: absolute; top: -10vh; opacity: 0.6; z-index: 1; animation: fall linear forwards; font-size: 1.5rem; pointer-events: none; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="start-overlay" class="overlay-screen" onclick="startSite()">
+        <div class="envelope-wrapper">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-pocket"></div>
+                <div class="seal">❤️</div>
+                <div class="envelope-text">Pour Lilya</div>
+            </div>
+        </div>
+        <div class="click-hint">Clique pour ouvrir</div>
+    </div>
+
+    <img src="https://media1.tenor.com/m/7eunWOzt9DYAAAAC/mucha-ropa-quitarse-la-ropa.gif" class="bg-sticker sticker-1" alt="Sticker 1">
+    <img src="https://media1.tenor.com/m/WgvfGvz013EAAAAC/anime.gif" class="bg-sticker sticker-2" alt="Sticker 2">
+    <img src="https://media1.tenor.com/m/aajoDl2trNIAAAAC/girl.gif" class="bg-sticker sticker-3" alt="Sticker 3">
+    <img src="https://media1.tenor.com/m/0sjTf8-VA4sAAAAd/usher-slide.gif" class="bg-sticker sticker-4" alt="Sticker 4">
+
+    <div id="memory-overlay" class="overlay-screen">
+        <div class="polaroid p1"><img src="https://i.postimg.cc/tC9PSK9z/pirate.jpg" alt="Souvenir 1"></div>
+        <div class="polaroid p2"><img src="https://i.postimg.cc/bwBtvdk3/lilya.jpg" alt="Souvenir 2"></div>
+        <div class="polaroid p3"><img src="https://i.postimg.cc/qBx63127/lil.jpg" alt="Souvenir 3"></div>
+        <div class="polaroid p4"><img src="https://i.postimg.cc/VvgSPNzY/lily.jpg" alt="Souvenir 4"></div>
+        <div class="center-content">
+            <div class="memory-title">J'avais une question..mais regardes ce qu'on a vécu avant de répondre à quoi que ce soit... ❤️</div>
+            <p class="memory-text"></p>
+            <button class="btn-action" id="btn-continue-mem" onclick="closeMemories()">J'ai vu, je suis prête </button>
+        </div>
+    </div>
+
+    <div id="counter-overlay" class="overlay-screen">
+        <div class="counter-box">
+            
+            <div class="stats-container">
+                <p class="stat-line" style="transition-delay: 0.2s">Cela fait 3 ans et demi...</p>
+                <p class="stat-line" style="transition-delay: 1.2s">ou je pourrais dire 44 mois...</p>
+                <p class="stat-line" style="transition-delay: 2.2s">32 304 heures...</p>
+                <p class="stat-line" style="transition-delay: 3.2s">1 938 240 minutes...</p>
+                <p class="stat-line highlight" style="transition-delay: 4.2s">ou encore 116 294 400 secondes qu'on est ensemble !!</p>
+            </div>
+
+            <div class="timeline-wrapper">
+                <span class="date-label">9 Juin 2022</span>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <span class="date-label">14 Fév 2026</span>
+            </div>
+
+            <button class="btn-action" id="btn-continue-count" onclick="closeCounter()">La suite ? 👉</button>
+        </div>
+    </div>
+
+    <audio id="music-tension" loop>
+        <source src="https://vgmsite.com/soundtracks/wii-shop-channel-wii/xvoegjnr/03%20Shop%20Channel%20%28Title%29.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="music-celebration">
+        <source src="https://files.catbox.moe/p9155s.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="card-container">
+        <div class="gif-container">
+            <img id="main-image" src="https://media.tenor.com/gRMzyvQqK8cAAAAi/sorry-love-you.gif" alt="mucha ropa" class="valentine-img">
+        </div>
+        <h1 id="main-title">...</h1> 
+        <p id="sub-text">Attrape les 3 cœurs pour répondre... 🔒 </p>
+        <div class="buttons" id="btn-group">
+            <button id="btn-oui" onclick="celebrate()">OUI !</button>
+            <button id="btn-non">NON</button>
+        </div>
+    </div>
+
+    <div id="floating-container"></div>
+    <div id="toast">Message</div>
+
+    <div id="golden-ticket" onclick="claimTicket()">
+        <div class="ticket-content">
+            <div class="ticket-header">BON POUR</div>
+            <div class="ticket-body">Un Date Saint-Valentin<br>Inoubliable 🌹</div>
+            <div class="ticket-footer">Valable pour : Lilya Bouhaddioui </div>
+            <div class="ticket-shine"></div>
+        </div>
+    </div>
+
+    <div id="final-overlay" class="overlay-screen">
+        <div class="heart-btn-container">
+            <div class="heart-btn-text">Ha et pour finir regardes ça ;)</div>
+            <a href="https://www.youtube.com/watch?v=ySiCPq1CqLs" target="_blank" class="heart-btn">
+                💖
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // --- ELEMENTS ---
+        const btnNon = document.getElementById('btn-non');
+        const btnOui = document.getElementById('btn-oui');
+        const container = document.getElementById('card-container');
+        const startOverlay = document.getElementById('start-overlay');
+        const memoryOverlay = document.getElementById('memory-overlay');
+        const counterOverlay = document.getElementById('counter-overlay');
+        const finalOverlay = document.getElementById('final-overlay');
+        const floatingContainer = document.getElementById('floating-container');
+        const toast = document.getElementById('toast');
+        const audioTension = document.getElementById('music-tension');
+        const audioCelebration = document.getElementById('music-celebration');
+        const allStickers = document.querySelectorAll('.bg-sticker');
+        
+        audioTension.volume = 0.5;
+        audioCelebration.volume = 0.8;
+
+        let reasonsFound = 0;
+
+        function startSite() {
+            const envelopeWrapper = document.querySelector('.envelope-wrapper');
+            envelopeWrapper.style.transition = 'all 0.8s ease';
+            envelopeWrapper.style.transform = 'scale(3) translateY(100px)';
+            envelopeWrapper.style.opacity = '0';
+            startOverlay.style.opacity = '0';
+            audioTension.play().catch(e => console.log("Audio error:", e));
+
+            setTimeout(() => { startOverlay.style.display = 'none'; }, 800);
+            
+            // Stickers
+            setTimeout(() => { allStickers[0].style.animation = "stickerPopSoft 1s ease-out forwards, floatStickerSoft 8s ease-in-out 1s infinite"; }, 200);
+            setTimeout(() => { allStickers[1].style.animation = "stickerPopSoft 1s ease-out forwards, floatStickerSoft 7s ease-in-out 1s infinite reverse"; }, 400);
+            setTimeout(() => { allStickers[2].style.animation = "stickerPopSoft 1s ease-out forwards, floatStickerSoft 9s ease-in-out 1s infinite"; }, 600);
+            setTimeout(() => { allStickers[3].style.animation = "stickerPopSoft 1s ease-out forwards, floatStickerSoft 8s ease-in-out 1s infinite reverse"; }, 800);
+
+            // 1. CARTE visible tout de suite
+            setTimeout(() => { container.style.animation = "containerEntrance 1s ease forwards"; }, 1000);
+
+            // 2. INTERRUPTION (Au bout de 3.5s, on a le temps de voir)
+            setTimeout(() => { showMemories(); }, 3500); 
+        }
+
+        function showMemories() {
+            memoryOverlay.style.pointerEvents = "all";
+            memoryOverlay.style.opacity = "1";
+            container.style.filter = "blur(10px)"; // La carte devient floue
+            
+            const title = document.querySelector('.memory-title');
+            const photos = document.querySelectorAll('.polaroid');
+            const btn = document.getElementById('btn-continue-mem');
+
+            setTimeout(() => { title.style.opacity = 1; title.style.transition = "all 1s ease"; }, 500);
+            setTimeout(() => { photos[0].classList.add('visible'); }, 1000);
+            setTimeout(() => { photos[1].classList.add('visible'); }, 1500);
+            setTimeout(() => { photos[2].classList.add('visible'); }, 2000);
+            setTimeout(() => { photos[3].classList.add('visible'); }, 2500);
+            setTimeout(() => { btn.style.opacity = 1; }, 3500);
+        }
+
+        function closeMemories() {
+            memoryOverlay.style.opacity = "0";
+            memoryOverlay.style.pointerEvents = "none";
+            // Passer à la frise
+            setTimeout(showCounter, 800);
+        }
+
+        function showCounter() {
+            counterOverlay.style.pointerEvents = "all";
+            counterOverlay.style.opacity = "1";
+
+            const lines = document.querySelectorAll('.stat-line');
+            const timeline = document.querySelector('.timeline-wrapper');
+            const fill = document.querySelector('.progress-fill');
+            const btn = document.getElementById('btn-continue-count');
+
+            lines.forEach(line => line.classList.add('visible'));
+
+            setTimeout(() => {
+                timeline.style.opacity = 1;
+                setTimeout(() => { fill.style.width = "100%"; }, 500);
+            }, 5000);
+
+            setTimeout(() => { btn.style.opacity = 1; }, 8000);
+        }
+
+        function closeCounter() {
+            counterOverlay.style.opacity = "0";
+            counterOverlay.style.pointerEvents = "none";
+            container.style.filter = "blur(0)"; // On enlève le flou
+            
+            // On vide le titre temporaire et on lance le vrai texte
+            document.getElementById('main-title').innerText = "";
+            setTimeout(typeWriter, 500);
+        }
+
+        const textToType = "Lilya, veux-tu être ma Valentine ?";
+        const titleElement = document.getElementById('main-title');
+        let charIndex = 0;
+
+        function typeWriter() {
+            titleElement.classList.add('typing');
+            if (charIndex < textToType.length) {
+                titleElement.innerHTML += textToType.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 80);
+            } else {
+                document.getElementById('sub-text').style.opacity = 1;
+                spawnReasons();
+            }
+        }
+
+        function spawnReasons() {
+            const reasons = [
+                { icon: "❤️", text: "Tu me rends meilleur" },
+                { icon: "❤️", text: "T'as changé ma vision de l'amour" },
+                { icon: "❤️", text: "Je t'aime ma Lilya" }
+            ];
+
+            reasons.forEach((r, index) => {
+                const el = document.createElement('div');
+                el.classList.add('floating-reason');
+                el.innerText = r.icon;
+                
+                const randomX = Math.random() > 0.5 ? Math.random() * 20 : 80 + Math.random() * 20;
+                const randomY = Math.random() * 80 + 10;
+                
+                el.style.left = randomX + "vw";
+                el.style.top = randomY + "vh";
+                el.style.animationDelay = index + "s";
+
+                el.onclick = () => {
+                    showToast(r.text);
+                    el.style.transform = "scale(0)";
+                    el.style.opacity = "0";
+                    setTimeout(() => el.remove(), 500);
+                    reasonsFound++;
+                    checkUnlock();
+                };
+
+                floatingContainer.appendChild(el);
+            });
+        }
+
+        function showToast(msg) {
+            toast.innerText = msg;
+            toast.style.opacity = 1;
+            setTimeout(() => { toast.style.opacity = 0; }, 2000);
+        }
+
+        function checkUnlock() {
+            if (reasonsFound >= 3) {
+                showToast("Bouton OUI débloqué ! ❤️");
+                btnOui.classList.add('unlocked');
+                document.getElementById('sub-text').innerText = "Et n'essayes pas l'option NON";
+            }
+        }
+
+        const moveButton = () => {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = btnNon.getBoundingClientRect();
+            const maxLeft = containerRect.width - btnRect.width - 20;
+            const maxTop = containerRect.height - btnRect.height - 20;
+            const randomLeft = Math.max(20, Math.random() * maxLeft);
+            const randomTop = Math.max(containerRect.height/2, Math.random() * maxTop);
+            btnNon.style.position = 'absolute';
+            btnNon.style.left = randomLeft + 'px';
+            btnNon.style.top = randomTop + 'px';
+        };
+        btnNon.addEventListener('mouseenter', moveButton);
+        btnNon.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+        btnNon.addEventListener('click', (e) => { e.preventDefault(); moveButton(); });
+
+        function celebrate() {
+            if (!btnOui.classList.contains('unlocked')) return;
+
+            audioTension.pause();
+            document.getElementById('btn-group').style.display = 'none';
+            document.getElementById('main-title').innerHTML = "Vraiment ?? ";
+            document.getElementById('sub-text').innerHTML = "";
+            document.getElementById('main-image').src = "https://media.tenor.com/PsM0tY1Cq2AAAAAi/cute-bear.gif";
+            
+            setTimeout(() => {
+                audioCelebration.play();
+                document.getElementById('main-image').src = "https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif";
+                document.getElementById('main-title').innerHTML = "LETS GOOOO ❤️";
+                document.getElementById('sub-text').innerHTML = "Je t'aime ADMV ! 😍";
+                allStickers.forEach(s => s.style.opacity = 0);
+                setInterval(createHeart, 150);
+
+                setTimeout(() => {
+                    document.getElementById('golden-ticket').style.transform = "translate(-50%, -50%) scale(1)";
+                }, 2000);
+            }, 2500);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = Math.random() > 0.5 ? '❤️' : '💖';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        function claimTicket() {
+            const ticket = document.getElementById('golden-ticket');
+            const ticketBody = document.querySelector('.ticket-body');
+            
+            ticket.classList.add('claimed');
+            ticket.style.transform = "translate(-50%, -50%) scale(1.1)";
+            ticketBody.innerHTML = "Ticket Validé ! ✅<br><span style='font-size:1rem; font-family:Poppins'> !</span>";
+            showToast("Date réservé ! ❤️");
+            
+            // APRES 2 SECONDES, ON AFFICHE LA SURPRISE
+            setTimeout(() => {
+                ticket.style.opacity = "0"; // Cache le ticket
+                ticket.style.pointerEvents = "none";
+                
+                finalOverlay.style.pointerEvents = "all";
+                finalOverlay.style.opacity = "1";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
